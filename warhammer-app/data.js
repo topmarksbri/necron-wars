@@ -238,9 +238,9 @@ const QUIZ_QUESTIONS = [
   {
     id: 33, category: "phases", difficulty: "medium",
     question: "What is a 'Pile-In Move' and when does it happen?",
-    answers: ["A move made in the Shooting phase to get into range", "A 3\" move made in the Fight phase to maximise models in base contact with enemies", "A Fall-Back move made after losing combat", "Moving models from Strategic Reserves"],
+    answers: ["A move made in the Shooting phase to get into range", "A 3\" move made in the Fight phase to bring more models into engagement", "A Fall-Back move made after losing combat", "Moving models from Strategic Reserves"],
     correct: 1,
-    explanation: "Pile-In Moves happen at the start of the Fight phase. Eligible units can move up to 3\" to get more models into base contact with enemies, maximising your attacks. Models already in base contact can't move."
+    explanation: "Pile-In Moves happen at the start of the Fight phase. Eligible units can move up to 3\" towards the closest enemy they are piling in to, ending engaged with it if possible. That gets more models fighting. Models already in base contact can't move."
   },
 
   // --- TERRAIN & OBJECTIVES ---
@@ -565,6 +565,25 @@ const RULES_REFERENCE = [
     ]
   },
   {
+    id: "r12", title: "Keywords Glossary", icon: "🏷️", category: "core",
+    sections: [
+      { heading: "What Keywords Do", text: "Every datasheet lists keywords in BOLD CAPITALS — Faction keywords (e.g. NECRONS, ADEPTUS ASTARTES) determine which armies a unit can join, while other keywords are checked by rules, Stratagems, and Enhancements (e.g. 'INFANTRY units gain...' or [ANTI-INFANTRY 4+])." },
+      { heading: "INFANTRY", text: "Foot troops. Often interacts with terrain (can move through dense terrain, gain Hidden, benefit of cover) and is the most common target for army-wide buffs." },
+      { heading: "VEHICLE", text: "Tanks, walkers, and other machines. Usually high T and W. Takes extra mortal wounds from Deadly Demise and can be affected by [ANTI-VEHICLE]/[MELTA] weapons." },
+      { heading: "MONSTER", text: "Huge creatures. High T and W like Vehicles. [HAZARDOUS] weapons cause 3 mortal wounds (instead of 1) to MONSTER/VEHICLE models on a failed hazard roll." },
+      { heading: "CHARACTER", text: "Named leaders and commanders. Can join another unit to form an Attached Unit. While they do, attacks are allocated to the other models first, unless the attacker has [PRECISION]." },
+      { heading: "BATTLELINE", text: "Core troop choices. Many detachments let you take extra BATTLELINE units beyond the normal limits — they form the backbone of most armies." },
+      { heading: "EPIC HERO", text: "Unique, named characters (only one per army). Usually have powerful, bespoke abilities and high points costs." },
+      { heading: "BEAST / SWARM", text: "BEAST: animals and creatures, often fast with high Move. SWARM: hordes of small organisms — both share INFANTRY-like terrain interactions (can move through dense terrain)." },
+      { heading: "MOUNTED / WALKER", text: "MOUNTED: cavalry-type models, typically fast melee threats. WALKER: bipedal war machines (often also VEHICLE) — see Super-Heavy Walker for the biggest examples." },
+      { heading: "AIRCRAFT / FLY", text: "AIRCRAFT: must move a long distance every turn and is very hard to hit in melee. FLY: can move over other models and terrain as if they weren't there, ignoring Engagement Range while doing so." },
+      { heading: "MOBILE", text: "Can move horizontally through dense terrain as if it wasn't there (still can't end a move on top of terrain or other models)." },
+      { heading: "CORE", text: "Marks units that benefit from certain detachment-wide rules and Enhancements — check your army's detachment rules to see what CORE unlocks." },
+      { heading: "TITANIC", text: "The largest war machines. Other models can move through them. Cannot be selected as the target of a charge unless the charging unit is also TITANIC (or has an ability that lets it)." },
+      { heading: "FACTION Keywords", text: "Keywords like NECRONS, ADEPTUS ASTARTES, or IMPERIUM define which armies a unit can be included in and which army-wide rules (e.g. Reanimation Protocols) it benefits from. Once the game starts, they work exactly like any other keyword for rules purposes." }
+    ]
+  },
+  {
     id: "r11", title: "Necrons Guide", icon: "💚", category: "necrons",
     sections: [
       { heading: "Who Are the Necrons?", text: "Ancient machine-gods of living metal who slept for 60 million years and are now awakening to reclaim their galaxy. Once flesh-and-blood beings (the Necrontyr), they transferred their consciousness into immortal bodies of living metal — at great cost to their souls." },
@@ -685,6 +704,10 @@ const ACHIEVEMENTS = [
   { id: "xp_500", title: "Initiate of the Dynasty", desc: "Earn 500 XP total", icon: "🌟", xp: 0 },
   { id: "xp_1500", title: "Cryptek Apprentice", desc: "Earn 1500 XP total", icon: "💎", xp: 0 },
   { id: "xp_3000", title: "Overlord of Knowledge", desc: "Earn 3000 XP total", icon: "👑", xp: 0 },
+  { id: "table_win", title: "Lord of the Table", desc: "Win a battle on the tabletop", icon: "🗺️", xp: 200 },
+  { id: "drills_all", title: "Battle Ready", desc: "Finish every training drill", icon: "🎖️", xp: 300 },
+  { id: "days_3", title: "Awakening Protocol", desc: "Practise 3 days in a row", icon: "🔥", xp: 100 },
+  { id: "days_7", title: "Tireless", desc: "Practise 7 days in a row", icon: "♾️", xp: 250 },
   { id: "learner_3", title: "Student of War", desc: "Complete 3 lessons", icon: "🎓", xp: 150 },
   { id: "learner_all", title: "Master of the Codex", desc: "Complete all lessons", icon: "📜", xp: 400 }
 ];

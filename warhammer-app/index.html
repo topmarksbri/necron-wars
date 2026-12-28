@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#050a06">
   <title>Necron Wars — 40K Learning App</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="table.css">
+  <link rel="stylesheet" href="path.css">
 </head>
 <body>
 
@@ -15,64 +17,13 @@
      HOME SCREEN
      ============================================================ -->
 <div class="screen active" id="screen-home">
-  <div class="home-hero">
-    <div class="home-logo">☠️</div>
-    <div class="home-title">NECRON WARS</div>
-    <div class="home-subtitle">WARHAMMER 40,000 · 11TH EDITION</div>
+  <div class="p-top">
+    <div class="level-badge" id="home-level-num">1</div>
+    <div class="p-who"><div id="home-title">Dormant Warrior</div><div class="xp-bar-track"><div class="xp-bar-fill" id="home-xp-bar" style="width:0%"></div></div><small id="home-xp">0 / 200 XP</small></div>
+    <div class="p-days" id="home-days" title="Days in a row">🔥 0</div>
   </div>
-
-  <div class="player-card">
-    <div class="player-level-row">
-      <div class="level-badge" id="home-level-num">1</div>
-      <div class="player-info">
-        <div class="player-title" id="home-title">Dormant Warrior</div>
-        <div class="player-xp" id="home-xp">0 / 200 XP</div>
-      </div>
-    </div>
-    <div class="xp-bar-container">
-      <div class="xp-bar-track">
-        <div class="xp-bar-fill" id="home-xp-bar" style="width: 0%"></div>
-      </div>
-    </div>
-    <div class="stats-row">
-      <div class="stat-chip">
-        <span class="value" id="home-correct">0</span>
-        <span class="label">Correct</span>
-      </div>
-      <div class="stat-chip">
-        <span class="value" id="home-streak">0</span>
-        <span class="label">Best Streak</span>
-      </div>
-      <div class="stat-chip">
-        <span class="value" id="home-achievements">0</span>
-        <span class="label">Badges</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="mode-grid">
-    <div class="mode-card featured" onclick="showScreen('battle')">
-      <div class="mode-badge">NEW</div>
-      <div class="mode-icon">⚔️</div>
-      <div class="mode-name">Battle Simulator</div>
-      <div class="mode-desc">Play full scenarios with real dice rolls — all 5 phases</div>
-    </div>
-    <div class="mode-card" onclick="showScreen('learn')">
-      <div class="mode-icon">📚</div>
-      <div class="mode-name">Learn the Rules</div>
-      <div class="mode-desc">9 guided lessons from first move to victory</div>
-    </div>
-    <div class="mode-card" onclick="showScreen('quiz')">
-      <div class="mode-icon">🧠</div>
-      <div class="mode-name">Quiz</div>
-      <div class="mode-desc">Test your rules knowledge</div>
-    </div>
-    <div class="mode-card" onclick="showScreen('reference')">
-      <div class="mode-icon">📖</div>
-      <div class="mode-name">Reference</div>
-      <div class="mode-desc">Quick rules lookup</div>
-    </div>
-  </div>
+  <div id="path-next"></div>
+  <div id="path"></div>
 
   <div style="padding: 0 16px 8px; font-size: 12px; color: var(--text-muted); text-align: center; letter-spacing: 1px;">
     BASED ON WARHAMMER 40,000 11TH EDITION CORE RULES
@@ -236,6 +187,44 @@
 </div>
 
 <!-- ============================================================
+     TABLETOP BATTLE + DRILLS
+     ============================================================ -->
+<div class="screen" id="screen-table">
+  <div class="app-header">
+    <button class="header-back" onclick="showScreen('home')">← Home</button>
+    <div class="header-title">Battle</div>
+  </div>
+  <div class="t-menu" id="table-menu"></div>
+  <div class="t-play" id="table-play">
+    <div class="t-score" id="table-score"></div>
+    <div class="t-phases" id="table-phases"></div>
+    <svg class="t-board" id="table-board" role="img" aria-label="Battlefield"></svg>
+    <div class="t-panel" id="table-panel" aria-live="polite"></div>
+    <div class="t-tools">
+      <button class="t-link" id="table-quick" onclick="toggleQuick()">🎲 Auto-count: off</button>
+      <button class="t-link" onclick="quitTable()">Leave battle</button>
+    </div>
+    <div class="t-log" id="table-log"></div>
+  </div>
+  <div class="t-menu"><button class="btn-secondary" onclick="showScreen('battle')">Dice-only simulator (use your own dice)</button></div>
+</div>
+
+<div class="screen" id="screen-drills">
+  <div class="app-header">
+    <button class="header-back" onclick="showScreen('home')">← Home</button>
+    <div class="header-title">Practise</div>
+  </div>
+  <div class="t-menu" id="drill-list"></div>
+</div>
+
+<div class="screen" id="screen-session">
+  <div class="s-top"><button class="s-x" onclick="leaveSession()" aria-label="Leave session">✕</button><div class="s-track"><div id="session-bar"></div></div></div>
+  <div class="s-tag" id="session-tag"></div>
+  <svg class="t-board" id="session-board" role="img" aria-label="Practice battlefield" style="display:none"></svg>
+  <div class="t-panel" id="session-panel" aria-live="polite"></div>
+</div>
+
+<!-- ============================================================
      ACHIEVEMENTS SCREEN
      ============================================================ -->
 <div class="screen" id="screen-achievements">
@@ -257,17 +246,13 @@
 <nav class="bottom-nav">
   <button class="nav-btn active" data-screen="home">
     <span class="nav-icon">🏠</span>
-    <span class="nav-label">Home</span>
+    <span class="nav-label">Path</span>
   </button>
-  <button class="nav-btn" data-screen="learn">
-    <span class="nav-icon">📚</span>
-    <span class="nav-label">Learn</span>
+  <button class="nav-btn" data-screen="drills">
+    <span class="nav-icon">💪</span>
+    <span class="nav-label">Practise</span>
   </button>
-  <button class="nav-btn" data-screen="quiz">
-    <span class="nav-icon">🧠</span>
-    <span class="nav-label">Quiz</span>
-  </button>
-  <button class="nav-btn" data-screen="battle">
+  <button class="nav-btn" data-screen="table">
     <span class="nav-icon">⚔️</span>
     <span class="nav-label">Battle</span>
   </button>
@@ -290,6 +275,10 @@
 <script src="quiz.js"></script>
 <script src="battle.js"></script>
 <script src="learn.js"></script>
+<script src="table-engine.js"></script>
+<script src="table-ui.js"></script>
+<script src="drills.js"></script>
+<script src="path.js"></script>
 
 <script>
 // Patch army panel rendering to use the container correctly

@@ -110,12 +110,18 @@ function showScreen(name) {
 
   STATE.currentScreen = name;
 
-  if (name === 'home') updateHomeUI();
+  document.body.classList.toggle('in-session', name === 'session');
+  if (name !== 'session') SESSION.run++; // leaving abandons a session
+  window.scrollTo(0, 0);
+
+  if (name === 'home') { updateHomeUI(); renderPath(); }
   if (name === 'achievements') renderAchievements();
   if (name === 'reference') renderReferenceList();
   if (name === 'quiz') showQuizSetup();
   if (name === 'battle') showBattleSetup();
   if (name === 'learn') showLearnScreen();
+  if (name === 'table') showTableScreen();
+  if (name === 'drills') renderDrillList();
 }
 
 // ============================================================
@@ -243,6 +249,7 @@ function showToast(message, type = 'normal') {
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
   loadState();
+  loadLearnState();
   updateHomeUI();
 
   // Bottom nav

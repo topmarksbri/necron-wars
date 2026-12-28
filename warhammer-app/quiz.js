@@ -60,6 +60,12 @@ function renderCategoryGrid() {
   }).join('');
 }
 
+// Same question, answers in a new order
+function shuffleAnswers(q) {
+  const order = shuffle(q.answers.map((_, i) => i));
+  return { ...q, answers: order.map(i => q.answers[i]), correct: order.indexOf(q.correct) };
+}
+
 function selectCategory(cat) {
   QUIZ.selectedCategory = cat;
   renderCategoryGrid();
@@ -76,7 +82,7 @@ function startQuiz() {
   }
 
   // Shuffle
-  pool = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+  pool = shuffle(pool).slice(0, 10).map(shuffleAnswers);
 
   QUIZ.questions = pool;
   QUIZ.currentIndex = 0;
@@ -148,6 +154,7 @@ function selectAnswer(index) {
 
   // Track stats
   STATE.totalAnswers++;
+  grade(`q:${q.id}`, correct);
   if (correct) {
     STATE.correctAnswers++;
     STATE.currentStreak++;
@@ -202,6 +209,7 @@ function endQuiz() {
   const total = QUIZ.questions.length;
   const score = QUIZ.score;
   const pct = Math.round((score / total) * 100);
+  recordDay();
 
   document.getElementById('quiz-active').style.display = 'none';
   document.getElementById('quiz-results').style.display = 'block';

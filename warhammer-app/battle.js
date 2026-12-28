@@ -146,6 +146,7 @@ function nextPhase() {
 function resetUnitTurnState() {
   [...BATTLE.necrons, ...BATTLE.marines].forEach(u => {
     u.moved = false; u.shot = false; u.charged = false; u.fought = false;
+    if (BATTLE.phase === 'command') u.advanced = false;
   });
 }
 
@@ -190,7 +191,7 @@ function runMovementPhase() {
     null,
     [
       {
-        label: '⚡ Advance — Move + D6" extra (can\'t charge)',
+        label: '⚡ Advance — Move + D6" extra (can\'t shoot or charge)',
         sublabel: `Move ${mainUnit.M}" + advance roll. Great for closing distance.`,
         action: () => doPlayerMovement('advance')
       },
@@ -263,6 +264,7 @@ function doPlayerMovement(type) {
 // ============================================================
 function runShootingPhase() {
   const shootableUnits = BATTLE.necrons.filter(u => {
+    if (u.advanced) return false; // no [ASSAULT] weapons
     if (u.keywords.includes('CHARACTER') && !u.id.includes('overlord')) return false;
     const weapons = u.weapons.filter(w => typeof w.range === 'number' && w.range > 0);
     if (weapons.length === 0) return false;
@@ -273,7 +275,7 @@ function runShootingPhase() {
   });
 
   if (shootableUnits.length === 0) {
-    logBattle(`No units in range to shoot. The enemy is too far!`, 'info');
+    logBattle(BATTLE.necrons.some(u => u.advanced) ? `Your units Advanced, so they can't shoot this turn.` : `No units in range to shoot. The enemy is too far!`, 'info');
     // AI shoots
     runAIShooting();
     return;
@@ -380,9 +382,7 @@ function resolveEnemySaves(unit, target, weapon, wounds) {
   // Apply damage
   const dmgPerWound = weapon.D;
   const totalDmg = failed * dmgPerWound;
-  applyDamage(target, totalDmg, 'marines');
-
-  const modelsKilled = countModelsKilled(target, failed, weapon.D, target.W);
+  const modelsKilled = applyDamage(target, failed, dmgPerWound);
   logBattle(`${failed} wounds through! ${target.name} takes ${totalDmg} damage${modelsKilled > 0 ? ` — ${modelsKilled} model${modelsKilled > 1 ? 's' : ''} destroyed!` : ''}`, 'destroyed');
 
   BATTLE.stats.playerKills += modelsKilled;
@@ -395,7 +395,7 @@ function resolveEnemySaves(unit, target, weapon, wounds) {
 function afterPlayerShooting(unit) {
   // Check if more units can shoot
   const moreUnits = BATTLE.necrons.filter(u => {
-    if (u.id === unit.id) return false;
+    if (u.id === unit.id || u.advanced) return false;
     if (u.keywords.includes('CHARACTER')) return false;
     const weapons = u.weapons.filter(w => typeof w.range === 'number');
     if (weapons.length === 0) return false;
@@ -469,8 +469,7 @@ function runAIShooting() {
     const failedSaves = wounds - saves;
 
     if (failedSaves > 0) {
-      applyDamage(target, failedSaves * weapon.D, 'necrons');
-      const killed = countModelsKilled(target, failedSaves, weapon.D, target.W);
+      const killed = applyDamage(target, failedSaves, weapon.D);
       BATTLE.stats.aiKills += killed;
       aiLogLines.push(`${shooter.name}: ${totalAttacks} shots → ${hits} hits → ${wounds} wounds → ${failedSaves} through${killed > 0 ? ` (${killed} Necrons DESTROYED!)` : ''}`);
     } else {
@@ -503,6 +502,12 @@ function runChargePhase() {
   if (alreadyEngaged) {
     logBattle(`Units are already in engagement range — no charge needed!`, 'info');
     // Possibly AI charges
+    runAICharge();
+    return;
+  }
+
+  if (necronMain.advanced) {
+    logBattle(`Your units Advanced, so they can't charge this turn.`, 'info');
     runAICharge();
     return;
   }
@@ -671,8 +676,7 @@ Roll your attack dice!`,
       logBattle(`${failed} wounds unsaved!`, failed > 0 ? 'destroyed' : 'info');
 
       if (failed > 0) {
-        applyDamage(target, failed * weapon.D, 'marines');
-        const killed = countModelsKilled(target, failed, weapon.D, target.W);
+        const killed = applyDamage(target, failed, weapon.D);
         BATTLE.stats.playerKills += killed;
         if (killed > 0) logBattle(`${killed} Space Marine${killed > 1 ? 's' : ''} DESTROYED!`, 'destroyed');
         updateBattleUI();
@@ -705,8 +709,7 @@ function runAIFight(callback) {
   logBattle(`⚔️ Space Marines fight back! ${totalAttacks} attacks → ${hits} hits → ${wounds} wounds → ${failed} through`, 'enemy-action');
 
   if (failed > 0) {
-    applyDamage(target, failed * weapon.D, 'necrons');
-    const killed = countModelsKilled(target, failed, weapon.D, target.W);
+    const killed = applyDamage(target, failed, weapon.D);
     BATTLE.stats.aiKills += killed;
     if (killed > 0) logBattle(`${killed} Necron${killed > 1 ? 's' : ''} DESTROYED by the enemy!`, 'destroyed');
     updateBattleUI();
@@ -723,23 +726,16 @@ function runAIFight(callback) {
 // ============================================================
 // DAMAGE & MODEL TRACKING
 // ============================================================
-function applyDamage(unit, totalDmg, side) {
-  unit.currentWounds = Math.max(0, unit.currentWounds - totalDmg);
-  const modelsRemaining = Math.ceil(unit.currentWounds / unit.W);
-  const oldCount = unit.count;
-  unit.count = Math.max(0, modelsRemaining);
-
-  if (unit.count === 0) {
-    logBattle(`💀 ${unit.name} WIPED OUT!`, 'destroyed');
+// Each unsaved attack damages one model, wounded models first. Leftover damage is lost.
+function applyDamage(unit, unsaved, dmgPerWound) {
+  const before = unit.count;
+  for (let i = 0; i < unsaved && unit.currentWounds > 0; i++) {
+    const onModel = unit.currentWounds % unit.W || unit.W;
+    unit.currentWounds -= Math.min(dmgPerWound, onModel);
   }
-}
-
-function countModelsKilled(unit, failedSaves, dmgPerWound, woundsPerModel) {
-  const dmgDealt = failedSaves * dmgPerWound;
-  const newWounds = Math.max(0, unit.currentWounds - dmgDealt);
-  const oldModels = unit.count;
-  const newModels = Math.ceil(newWounds / woundsPerModel);
-  return Math.max(0, oldModels - newModels);
+  unit.count = Math.ceil(unit.currentWounds / unit.W);
+  if (unit.count === 0) logBattle(`💀 ${unit.name} WIPED OUT!`, 'destroyed');
+  return before - unit.count;
 }
 
 function getNearestMarine(fromUnit) {
@@ -787,10 +783,10 @@ function endBattle() {
     title = 'DEFEAT... FOR NOW';
     subtitle = 'Your warriors fall, but they will reawaken. The Dynasty is eternal.';
   } else {
-    victory = true;
+    victory = false;
     icon = '⚖️';
-    title = 'BATTLE ENDS — PYRRHIC VICTORY';
-    subtitle = 'Time has run out. The Dynasty holds the field through attrition.';
+    title = 'TIME RUNS OUT — A DRAW';
+    subtitle = 'Both armies still stand. In a real game, Victory Points from objectives would decide it.';
   }
 
   const xpGained = victory ? 200 : 75;
@@ -879,9 +875,9 @@ function setActionPanel(title, desc, diceConfig, tacticOptions, diceCallback) {
 
   if (tacticOptions) {
     html += `<div class="tactic-options">`;
-    tacticOptions.forEach(opt => {
+    tacticOptions.forEach((opt, i) => {
       html += `
-        <button class="tactic-btn" onclick="(${opt.action.toString()})()">
+        <button class="tactic-btn" data-tactic-index="${i}">
           <div class="tactic-btn-name">${opt.label}</div>
           ${opt.sublabel ? `<div class="tactic-btn-desc">${opt.sublabel}</div>` : ''}
         </button>
@@ -891,6 +887,13 @@ function setActionPanel(title, desc, diceConfig, tacticOptions, diceCallback) {
   }
 
   panel.innerHTML = html;
+
+  if (tacticOptions) {
+    panel.querySelectorAll('.tactic-btn[data-tactic-index]').forEach(btn => {
+      const opt = tacticOptions[Number(btn.dataset.tacticIndex)];
+      btn.onclick = opt.action;
+    });
+  }
 
   if (BATTLE.manualMode && diceConfig) {
     setupManualInputs(diceConfig.count);

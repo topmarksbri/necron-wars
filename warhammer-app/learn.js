@@ -143,7 +143,7 @@ const LESSONS = [
       {
         type: 'example',
         heading: 'What does this mean in practice?',
-        body: '10 Warriors each fire their Gauss Flayer = <strong>20 attack rolls</strong>. Each needs a 4, 5, or 6 to hit. Roughly 13-14 will hit. Those go on to wound rolls (next lesson). It\'s not the most powerful gun in the galaxy, but 20 shots from a unit that can come back from the dead is very solid.'
+        body: '10 Warriors each fire their Gauss Flayer = <strong>20 attack rolls</strong>. Each needs a 4, 5, or 6 to hit. About 10 will hit. Those go on to wound rolls (next lesson). It\'s not the most powerful gun in the galaxy, but 20 shots from a unit that can come back from the dead is very solid.'
       },
       {
         type: 'text',
@@ -239,7 +239,7 @@ const LESSONS = [
       {
         type: 'text',
         heading: 'Keeping your unit together — Coherency',
-        body: 'A unit of multiple models can\'t just scatter across the table. After every move, every model in the unit must be:\n\n• Within <strong>2" horizontally</strong> of at least one other model in the unit\n• Within <strong>9"</strong> of every other model in the unit\n\nIf you can\'t maintain coherency after a move, the move doesn\'t happen. If you end a phase out of coherency, models are removed until you are.'
+        body: 'A unit of multiple models can\'t just scatter across the table. After every move, every model in the unit must be:\n\n• Within <strong>2" horizontally</strong> of at least one other model in the unit\n• Within <strong>9"</strong> of every other model in the unit\n\nIf you can\'t maintain coherency after a move, the move doesn\'t happen. If a unit is out of coherency at the end of a turn (say, from casualties), you remove models until it isn\'t.'
       },
       {
         type: 'example',
@@ -327,7 +327,7 @@ const LESSONS = [
       {
         type: 'example',
         heading: 'Hit roll example: 10 Warriors firing',
-        body: '10 Warriors × 2 attacks each = 20 hit dice rolled. BS 4+, so you need 4, 5, or 6. On average, ⅔ of the dice (about 13-14) will hit. Roll them all at once — anything 4+ is a hit, everything else is a miss. Set the hits aside.'
+        body: '10 Warriors × 2 attacks each = 20 hit dice rolled. BS 4+, so you need 4, 5, or 6. On average, half the dice (about 10) will hit. Roll them all at once — anything 4+ is a hit, everything else is a miss. Set the hits aside.'
       },
       {
         type: 'text',
@@ -340,7 +340,7 @@ const LESSONS = [
       {
         type: 'example',
         heading: 'Wound roll example: Warriors vs Space Marines',
-        body: 'Gauss Flayer S4 vs Space Marine T4. Strength equals Toughness → wound on 4+. So of your 13 hits, roughly half (6-7) will wound. Those move on to saves.\n\nNow try Warriors vs T5 Chaos Space Marines: S4 vs T5 — Strength is less than Toughness → wound on 5+. Fewer wounds get through. Numbers like this shape your target priority.'
+        body: 'Gauss Flayer S4 vs Space Marine T4. Strength equals Toughness → wound on 4+. So of your 10 hits, roughly half (5) will wound. Those move on to saves.\n\nNow try Warriors vs T5 Chaos Space Marines: S4 vs T5 — Strength is less than Toughness → wound on 5+. Fewer wounds get through. Numbers like this shape your target priority.'
       },
       {
         type: 'callout',
@@ -489,17 +489,17 @@ const LESSONS = [
       {
         type: 'text',
         heading: 'Declaring a charge',
-        body: 'In your Charge phase, you can declare a charge with any eligible unit. To declare:\n• The target must be within <strong>12"</strong>\n• Your unit can\'t be already engaged with another unit\n• Your unit can\'t have advanced or fallen back this turn\n\nThen make a <strong>charge roll: 2D6</strong>. The result is how far the unit can move. To succeed, you must be able to end the move within <strong>1"</strong> of the target.'
+        body: 'In your Charge phase, you can declare a charge with any eligible unit. To declare:\n• The target must be within <strong>12"</strong>\n• Your unit can\'t be already engaged with another unit\n• Your unit can\'t have advanced or fallen back this turn\n\nThen make a <strong>charge roll: 2D6</strong>. The result is how far the unit can move. The target has to be within that distance, and you must end the move <strong>engaged</strong> with it (within 2"), getting within 1" where you can.'
       },
       {
         type: 'example',
         heading: 'Charge example',
-        body: 'Your Warriors are 7" from enemy Intercessors. You declare a charge and roll 2D6 — getting a 5 and a 3 = 8. The maximum distance is 8", which is more than 7", so you move the Warriors to within 1" of the Intercessors. Charge succeeds — Warriors gain Fights First!\n\nIf you\'d rolled a 3 and a 2 = 5, you couldn\'t reach them. The charge fails and the Warriors stay where they were. Failed charges are frustrating but a part of the game — don\'t rely solely on a charge you need to roll high for.'
+        body: 'Your Warriors are 7" from enemy Intercessors. You declare a charge and roll 2D6 — getting a 5 and a 3 = 8. The maximum distance is 8", which is more than 7", so you move the Warriors into engagement with the Intercessors. Charge succeeds — Warriors gain Fights First!\n\nIf you\'d rolled a 3 and a 2 = 5, you couldn\'t reach them. The charge fails and the Warriors stay where they were. Failed charges are frustrating but a part of the game — don\'t rely solely on a charge you need to roll high for.'
       },
       {
         type: 'text',
         heading: 'The Fight phase — both players participate',
-        body: 'The Fight phase is unique: <strong>both players fight in it</strong>, regardless of whose turn it is. Here\'s the sequence:\n\n<strong>1. Pile In</strong> — All engaged units can move up to 3" to get more models into base contact with enemies. Your models in base contact can\'t move, but others shuffle closer.\n\n<strong>2. Fight</strong> — Units with Fights First go first. Players alternate picking a unit to fight. Select a melee weapon, select a target unit engaged with you, and resolve attacks (same Hit → Wound → Save → Damage sequence as shooting, but using WS instead of BS).\n\n<strong>3. Consolidate</strong> — After fighting, units can move up to 3" to stay engaged, grab objectives, or chase fleeing enemies.'
+        body: 'The Fight phase is unique: <strong>both players fight in it</strong>, regardless of whose turn it is. Here\'s the sequence:\n\n<strong>1. Pile In</strong> — All engaged units can move up to 3" closer to the enemy, to get more models engaged. Your models in base contact can\'t move, but others shuffle closer.\n\n<strong>2. Fight</strong> — Units with Fights First go first. Players alternate picking a unit to fight. Select a melee weapon, select a target unit engaged with you, and resolve attacks (same Hit → Wound → Save → Damage sequence as shooting, but using WS instead of BS).\n\n<strong>3. Consolidate</strong> — After fighting, units can move up to 3" to stay engaged, grab objectives, or chase fleeing enemies.'
       },
       {
         type: 'callout',
@@ -845,7 +845,7 @@ const LESSONS = [
         explanation: 'Leaders like the Overlord must be attached to a compatible bodyguard unit before the battle. This forms an Attached Unit — they move, shoot, and fight together. The bodyguard protects the CHARACTER (they take wounds first), and the CHARACTER buffs the unit.'
       },
       {
-        question: 'It\'s Round 4. You\'re winning on VP but your Warriors are at half strength and Battle-Shocked. You have 1CP left. What\'s the best use of it?',
+        question: 'It\'s Round 4. You\'re winning on VP but your Warriors are at half strength and about to take a Battle-Shock roll. You have 1CP left. What\'s the best use of it?',
         answers: [
           'Command Re-Roll — save it for the next hit roll',
           'Fire Overwatch — shoot at the approaching enemy',
@@ -937,6 +937,10 @@ function openLesson(lessonId) {
   const lessonEl = document.getElementById('learn-lesson');
   lessonEl.style.display = 'block';
 
+  // Fresh answer order each visit; earlier answers don't carry over
+  lesson.quiz = lesson.quiz.map(shuffleAnswers);
+  LEARN.quizAnswered[lessonId] = {};
+
   // Render lesson
   lessonEl.innerHTML = `
     <div class="lesson-header">
@@ -944,6 +948,7 @@ function openLesson(lessonId) {
       <div class="lesson-header-title">${lesson.icon} ${lesson.title}</div>
     </div>
     <div class="lesson-body">
+      <button class="t-mission lesson-drill" onclick="playDrill('${lessonId}')"><b>${DRILLS[lessonId].icon} Try it: ${DRILLS[lessonId].title}</b><span>${DRILLS[lessonId].desc}</span><em>Play this first, or read on</em></button>
       ${lesson.steps.map(step => renderStep(step)).join('')}
       <div class="lesson-quiz-section" id="lesson-quiz">
         <div class="quiz-section-title">📝 Check Your Understanding</div>
@@ -1215,6 +1220,7 @@ function answerInlineQuiz(lessonId, qIdx, answerIdx) {
     addXP(5);
   }
   STATE.totalAnswers++;
+  grade(`l:${lessonId}:${qIdx}`, correct);
   saveLearnState();
   saveState();
 
